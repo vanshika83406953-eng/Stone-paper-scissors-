@@ -1,0 +1,52 @@
+import random
+
+# Function to display menu
+def menu():
+    print("\n--- Simple Game Menu ---")
+    print("1. Play Stone-Paper-Scissors")
+    print("2. Exit")
+
+# Function to get computer choice
+def computer_choice():
+    return random.choice(["stone", "paper", "scissors"])
+
+# Function to decide winner
+def decide_winner(user, comp):
+    if user == comp:
+        return "It's a Tie!"
+    elif (user == "stone" and comp == "scissors") or \
+         (user == "paper" and comp == "stone") or \
+         (user == "scissors" and comp == "paper"):
+        return "You Win!"
+    else:
+        return "Computer Wins!"
+
+# Function to play game
+def play_game():
+    print("\n--- Stone-Paper-Scissors Game ---")
+    user = input("Enter your choice (stone/paper/scissors): ").lower()
+
+    if user not in ["stone", "paper", "scissors"]:
+        print("Invalid choice! Try again.")
+        return
+
+    comp = computer_choice()
+
+    print("You chose:", user)
+    print("Computer chose:", comp)
+
+    result = decide_winner(user, comp)
+    print("Result:", result)
+
+# Main program loop
+while True:
+    menu()
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        play_game()
+    elif choice == "2":
+        print("Thank you for playing!")
+        break
+    else:
+        print("Invalid option! Please try again.")
